@@ -25,6 +25,8 @@ const KNOWN_TECH_TERMS = [
   'NestJS',
   'Java',
   'Spring Boot',
+  'Python',
+  'FastAPI',
   'LoopBack 4',
   'PostgreSQL',
   'MongoDB',
