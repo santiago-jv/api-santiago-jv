@@ -8,12 +8,14 @@ import {
   KNOWLEDGE_SEARCH_PORT,
   type KnowledgeSearchPort,
 } from './knowledge/knowledge.ports.js';
-import type {
-  KnowledgeHealthStatus,
-  KnowledgeSearchHit,
-  KnowledgeSearchQuery,
-  KnowledgeSearchResult,
-  KnowledgeTopic,
+import {
+  KNOWLEDGE_BACKEND,
+  KNOWLEDGE_SEARCH_MODE,
+  type KnowledgeHealthStatus,
+  type KnowledgeSearchHit,
+  type KnowledgeSearchQuery,
+  type KnowledgeSearchResult,
+  type KnowledgeTopic,
 } from './knowledge/knowledge.types.js';
 import { DEFAULT_EMBEDDING_DIMENSIONS } from '../infrastructure/database/rag-schema.js';
 
@@ -52,7 +54,7 @@ export class KnowledgeRepositoryService {
 
   async searchKnowledge(params: KnowledgeSearchQuery): Promise<KnowledgeSearchResult> {
     if (!this.searchPort) {
-      return { hits: [], mode: 'in-memory' };
+      return { hits: [], mode: KNOWLEDGE_SEARCH_MODE.IN_MEMORY };
     }
 
     const startedAt = Date.now();
@@ -66,7 +68,7 @@ export class KnowledgeRepositoryService {
     const minSemanticSimilarity =
       Number.parseFloat(process.env.RAG_MIN_SEMANTIC_SIMILARITY || '0.32') || 0.32;
 
-    if (this.searchPort.backend === 'in-memory-fallback') {
+    if (this.searchPort.backend === KNOWLEDGE_BACKEND.IN_MEMORY_FALLBACK) {
       let hits = await this.searchPort.hybridSearch({
         queryText: cleanQuery,
         keywords,

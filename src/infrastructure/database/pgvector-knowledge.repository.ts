@@ -5,12 +5,13 @@ import type {
   KnowledgeIngestionPort,
   KnowledgeSearchPort,
 } from '../../domain/knowledge/knowledge.ports.js';
-import type {
-  KnowledgeChunkWithEmbedding,
-  KnowledgeDocumentDraft,
-  KnowledgeSearchHit,
-  KnowledgeTopic,
-  UpsertDocumentResult,
+import {
+  normalizeKnowledgeCategory,
+  type KnowledgeChunkWithEmbedding,
+  type KnowledgeDocumentDraft,
+  type KnowledgeSearchHit,
+  type KnowledgeTopic,
+  type UpsertDocumentResult,
 } from '../../domain/knowledge/knowledge.types.js';
 import { PostgresPoolProvider } from './postgres-pool.provider.js';
 import { buildRagMigrationSql, DEFAULT_EMBEDDING_DIMENSIONS } from './rag-schema.js';
@@ -126,7 +127,7 @@ export class PgVectorKnowledgeRepository
     return rows.map((row) => ({
       id: row.id,
       title: row.title,
-      category: row.category,
+      category: normalizeKnowledgeCategory(row.category),
       chunkCount: Number.parseInt(row.chunk_count, 10) || 0,
     }));
   }
@@ -257,7 +258,7 @@ export class PgVectorKnowledgeRepository
       sectionId: row.section_id,
       sectionTitle: row.section_title,
       contextualHeader: row.contextual_header,
-      category: row.category,
+      category: normalizeKnowledgeCategory(row.category),
       content: row.content,
       tags: Array.isArray(row.tags) ? row.tags : [],
       semanticSimilarity: Number(row.semantic_similarity.toFixed(4)),

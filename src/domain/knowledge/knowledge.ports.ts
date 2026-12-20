@@ -1,4 +1,5 @@
 import type {
+  KnowledgeBackend,
   KnowledgeChunkWithEmbedding,
   KnowledgeDocumentDraft,
   KnowledgeHealthStatus,
@@ -22,7 +23,7 @@ export interface HybridSearchPortInput {
 }
 
 export interface KnowledgeSearchPort {
-  readonly backend: 'postgres-pgvector' | 'in-memory-fallback';
+  readonly backend: KnowledgeBackend;
   listTopics(): Promise<KnowledgeTopic[]>;
   hybridSearch(input: HybridSearchPortInput): Promise<KnowledgeSearchHit[]>;
   getHealthStatus(): Promise<Omit<KnowledgeHealthStatus, 'embeddingModel' | 'embeddingDimensions'>>;
